@@ -1,0 +1,26 @@
+services:
+  telega_filter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        USER_UID: ${USER_UID:-1000}
+        USER_GID: ${USER_GID:-1000}
+    container_name: telega_filter
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    volumes:
+      # Mount current directory to /workspace in container
+      - .:/workspace
+      # Mount home directory for development convenience
+      - ~/.ssh:/home/user/.ssh:ro
+      - ~/.gitconfig:/home/user/.gitconfig:ro
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    # Keep container running
+    command: tail -f /dev/null
+
+
